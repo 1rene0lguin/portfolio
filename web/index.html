@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Irene Olguín — Senior Backend Engineer, Fintech Systems</title>
+<meta name="description" content="Irene Olguín — Senior Backend Engineer especializada en sistemas financieros, reconciliación de datos e integridad transaccional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0E0D11;
+    --bg-raised: #14131A;
+    --ink: #F2EEE9;
+    --ink-dim: #9A93A6;
+    --ink-faint: #5E5870;
+    --line: #26232C;
+    --line-soft: #1B1920;
+    --accent: #C98B6B;
+    --accent-soft: rgba(201, 139, 107, 0.14);
+    --mauve: #7C6F8E;
+
+    --serif: 'Fraunces', serif;
+    --sans: 'Inter', -apple-system, sans-serif;
+    --mono: 'Space Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(124, 111, 142, 0.12), transparent),
+      radial-gradient(ellipse 60% 40% at 90% 30%, rgba(201, 139, 107, 0.05), transparent);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---------- Focus visibility ---------- */
+  a:focus-visible, button:focus-visible {
+    outline: 1.5px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: rgba(14, 13, 17, 0.72);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .nav-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 18px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav-mark {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+  }
+  .nav-mark span { color: var(--accent); }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+  }
+  .nav-links a {
+    color: var(--ink-dim);
+    transition: color 0.25s ease;
+    position: relative;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .nav-links { gap: 16px; font-size: 0.74rem; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 80px;
+    padding-bottom: 60px;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mauve);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+    animation-delay: 0.1s;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.8rem, 8vw, 5.4rem);
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards;
+    animation-delay: 0.25s;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .hero-sub {
+    margin-top: 26px;
+    max-width: 540px;
+    font-size: 1.08rem;
+    color: var(--ink-dim);
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards;
+    animation-delay: 0.4s;
+  }
+
+  .hero-stats {
+    margin-top: 56px;
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards;
+    animation-delay: 0.55s;
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.1rem;
+    color: var(--ink);
+    font-weight: 400;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .hero { min-height: auto; padding-top: 110px; }
+    .hero-stats { gap: 32px; }
+    .stat-num { font-size: 1.6rem; }
+  }
+
+  /* ---------- Section scaffolding ---------- */
+  section { padding: 100px 0; position: relative; }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 56px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 22px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: 1.9rem;
+    font-weight: 400;
+  }
+  .section-title em { font-style: italic; color: var(--accent); }
+  .section-count {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.05em;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ---------- Ledger / Experience ---------- */
+  .ledger { position: relative; }
+  .ledger::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent) 0%, var(--line) 14%, var(--line) 86%, transparent 100%);
+  }
+
+  .ledger-row {
+    position: relative;
+    padding: 0 0 44px 32px;
+    border-bottom: 1px solid var(--line-soft);
+    margin-bottom: 44px;
+  }
+  .ledger-row:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 4px;
+  }
+  .ledger-row::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid var(--accent);
+  }
+
+  .ledger-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-bottom: 10px;
+  }
+  .ledger-role {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--ink);
+  }
+  .ledger-role i { color: var(--accent); font-style: italic; }
+  .ledger-period {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .ledger-org {
+    font-size: 0.85rem;
+    color: var(--mauve);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .ledger-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ledger-points li {
+    font-size: 0.97rem;
+    color: var(--ink-dim);
+    padding-left: 18px;
+    position: relative;
+  }
+  .ledger-points li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--ink-faint);
+  }
+  .ledger-tech {
+    margin-top: 16px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.02em;
+  }
+  .ledger-tech span { color: var(--mauve); }
+
+  /* ---------- Projects ---------- */
+  #proyectos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .project-card {
+    background: var(--bg);
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.3s ease;
+    position: relative;
+  }
+  .project-card:hover { background: var(--bg-raised); }
+
+  .project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 18px;
+  }
+  .project-status {
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .project-status::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 rgba(201,139,107,0.5);
+    animation: pulse 2.4s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(201,139,107,0.45); }
+    70% { box-shadow: 0 0 0 6px rgba(201,139,107,0); }
+    100% { box-shadow: 0 0 0 0 rgba(201,139,107,0); }
+  }
+  .project-year {
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    color: var(--ink-faint);
+  }
+
+  .project-name {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.45rem;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .project-tagline {
+    font-size: 0.86rem;
+    color: var(--mauve);
+    margin-bottom: 16px;
+  }
+  .project-desc {
+    font-size: 0.92rem;
+    color: var(--ink-dim);
+    flex-grow: 1;
+    margin-bottom: 22px;
+  }
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .project-stack span {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    color: var(--ink-faint);
+    border: 1px solid var(--line);
+    padding: 4px 9px;
+    border-radius: 100px;
+  }
+  .project-link {
+    font-size: 0.82rem;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    transition: color 0.25s ease, gap 0.25s ease;
+  }
+  .project-link:hover { color: var(--accent); gap: 12px; }
+  .project-link svg { width: 13px; height: 13px; transition: transform 0.25s ease; }
+  .project-link:hover svg { transform: translate(2px, -2px); }
+
+  .projects-empty, .projects-error {
+    grid-column: 1 / -1;
+    background: var(--bg);
+    padding: 48px 28px;
+    text-align: center;
+    color: var(--ink-faint);
+    font-size: 0.9rem;
+  }
+
+  /* ---------- Skills ---------- */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 36px 40px;
+  }
+  .skill-group-title {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .skill-group ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .skill-group li { font-size: 0.93rem; color: var(--ink-dim); }
+
+  /* ---------- Contact / Footer ---------- */
+  .contact {
+    text-align: left;
+    border-top: 1px solid var(--line);
+  }
+  .contact .section-head { display: none; }
+  .contact-title {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    font-weight: 400;
+    margin-bottom: 24px;
+    max-width: 600px;
+  }
+  .contact-title em { font-style: italic; color: var(--accent); }
+  .contact-sub {
+    color: var(--ink-dim);
+    max-width: 480px;
+    margin-bottom: 40px;
+    font-size: 1.02rem;
+  }
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .contact-link {
+    border: 1px solid var(--line);
+    padding: 14px 24px;
+    font-size: 0.88rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: border-color 0.25s ease, color 0.25s ease;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+  .contact-link.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #14110F;
+    font-weight: 500;
+  }
+  .contact-link.primary:hover { color: #14110F; opacity: 0.88; }
+
+  footer {
+    padding: 36px 0 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--ink-faint);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.03em;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 72px 0; }
+    .section-head { margin-bottom: 36px; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-mark">irene<span>.</span>olguin</div>
+    <div class="nav-links">
+      <a href="#experiencia">Experiencia</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#skills">Skills</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Mexico (Remote) — Backend &amp; Data Engineering</p>
+    <h1>Construyo sistemas<br>donde el dinero<br><em>siempre cuadra.</em></h1>
+    <p class="hero-sub">
+      Laura Irene Olguín García. Senior Backend Engineer especializada en fintech: reconciliación financiera,
+      integridad de datos y plataformas de integración a gran escala.
+    </p>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num"><span>18</span> años</div>
+        <div class="stat-label">En ingeniería de software</div>
+      </div>
+      <div>
+        <div class="stat-num">4</div>
+        <div class="stat-label">Industrias: fintech, banca, ERP, logística</div>
+      </div>
+      <div>
+        <div class="stat-num">0</div>
+        <div class="stat-label">Centavos perdidos en reconciliación</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experiencia">
+    <div class="section-head reveal">
+      <h2 class="section-title">Experiencia <em>profesional</em></h2>
+      <span class="section-count">2017 — presente</span>
+    </div>
+
+    <div class="ledger">
+
+      <div class="ledger-row reveal">
+        <div class="ledger-top">
+          <span class="ledger-role">Software Engineer <i>(Fintech)</i></span>
+          <span class="ledger-period">Oct 2024 — Feb 2026</span>
+        </div>
+        <div class="ledger-org">Mercado Libre</div>
+        <ul class="ledger-points">
+          <li>Arquitecté y entregué una plataforma de reconciliación financiera de alta velocidad, evolucionando un prototipo a una solución productiva en Go con visibilidad de reconciliación el mismo día.</li>
+          <li>Desbloqueé una iniciativa de allocations estancada, entregando un MVP funcional y llevando el proyecto a producción.</li>
+          <li>Realicé auditorías de cumplimiento sobre datasets financieros, identificando brechas de trazabilidad y diseñando pipelines de recuperación para restaurar la integridad transaccional.</li>
+        </ul>
+        <div class="ledger-tech"><span>Stack</span> — Go · Python · MySQL · BigQuery · GCP · n8n · Tableau · Datadog</div>
+      </div>
+
+      <div class="ledger-row reveal">
+        <div class="ledger-top">
+          <span class="ledger-role">Backend Engineer <i>(Core Banking)</i></span>
+          <span class="ledger-period">Ene 2023 — Oct 2024</span>
+        </div>
+        <div class="ledger-org">Cobis Topaz</div>
+        <ul class="ledger-points">
+          <li>Construí un motor de reglas para analizar payloads complejos de burós de crédito externos.</li>
+          <li>Tradujé condiciones de negocio estrictas en lógica algorítmica para automatizar el cálculo de scoring crediticio.</li>
+          <li>Automaticé la generación end-to-end de reportes contractuales, eliminando errores humanos en el proceso.</li>
+        </ul>
+        <div class="ledger-tech"><span>Stack</span> — Java · Spring Boot · SQL Server · Azure · CI/CD</div>
+      </div>
+
+      <div class="ledger-row reveal">
+        <div class="ledger-top">
+          <span class="ledger-role">Integration &amp; Backend Engineer</span>
+          <span class="ledger-period">Ago 2020 — Jul 2022</span>
+        </div>
+        <div class="ledger-org">Auronix</div>
+        <ul class="ledger-points">
+          <li>Arquitecté una capa de middleware escalable para desacoplar sistemas de clientes de la plataforma core.</li>
+          <li>Diseñé e implementé un sistema IVR de alta capacidad de respuesta con Lua y FreeSWITCH para un proveedor logístico de alto volumen.</li>
+          <li>Integré WhatsApp para habilitar capacidades omnicanal con seguimiento conversacional continuo.</li>
+        </ul>
+        <div class="ledger-tech"><span>Stack</span> — Java · MySQL · AWS · Lua · FreeSWITCH</div>
+      </div>
+
+      <div class="ledger-row reveal">
+        <div class="ledger-top">
+          <span class="ledger-role">Backend Developer / <i>Technical Lead</i></span>
+          <span class="ledger-period">Jun 2017 — Jul 2020</span>
+        </div>
+        <div class="ledger-org">MasNegocio KIO</div>
+        <ul class="ledger-points">
+          <li>Diseñé un pipeline de filtrado de metadatos a nivel microsegundo para superar los límites de batch de la API del SAT, procesando volúmenes masivos de XML.</li>
+          <li>Promovida a Technical Lead tras resolver cuellos de botella críticos de rendimiento en la plataforma.</li>
+          <li>Arquitecté un sistema de reconciliación fiscal agnóstico e introduje CouchDB para almacenamiento documental resiliente.</li>
+        </ul>
+        <div class="ledger-tech"><span>Stack</span> — Java · PHP · .NET · MariaDB · CouchDB · Linux</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <div class="section-head reveal">
+      <h2 class="section-title">Proyectos <em>desplegados</em></h2>
+      <span class="section-count" id="proyectos-count">cargando…</span>
+    </div>
+    <div id="proyectos-grid" class="reveal">
+      <div class="projects-empty">Cargando proyectos…</div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head reveal">
+      <h2 class="section-title">Stack <em>técnico</em></h2>
+      <span class="section-count">core competencies</span>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-group">
+        <div class="skill-group-title">Lenguajes</div>
+        <ul>
+          <li>Go (Golang)</li>
+          <li>Java</li>
+          <li>Python</li>
+          <li>PHP · Lua</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Datos</div>
+        <ul>
+          <li>MySQL · MariaDB</li>
+          <li>Google BigQuery</li>
+          <li>SQL Server</li>
+          <li>CouchDB</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Cloud &amp; DevOps</div>
+        <ul>
+          <li>GCP · AWS · Azure</li>
+          <li>CI/CD · GitHub</li>
+          <li>Linux · Datadog</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Dominio</div>
+        <ul>
+          <li>Reconciliación financiera</li>
+          <li>Compliance &amp; auditoría</li>
+          <li>ETL &amp; arquitecturas event-driven</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contact">
+    <div class="section-head reveal"></div>
+    <h2 class="contact-title reveal">¿Tienes un sistema que <em>necesita cuadrar?</em></h2>
+    <p class="contact-sub reveal">
+      Disponible para roles backend senior y proyectos de integridad de datos financieros, en remoto desde México.
+    </p>
+    <div class="contact-links reveal">
+      <a class="contact-link primary" href="mailto:olguinlaura86@gmail.com">
+        olguinlaura86@gmail.com
+      </a>
+      <a class="contact-link" href="https://github.com/1rene0lguin" target="_blank" rel="noopener">
+        GitHub ↗
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Laura Irene Olguín García</span>
+    <span>Hecho con Go en mente.</span>
+  </footer>
+
+</div>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+
+  // Load projects from projects.json
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function renderProjects(data) {
+    const grid = document.getElementById('proyectos-grid');
+    const count = document.getElementById('proyectos-count');
+    const projects = (data && data.projects) || [];
+
+    if (!projects.length) {
+      grid.innerHTML = '<div class="projects-empty">Aún no hay proyectos publicados. Vuelve pronto.</div>';
+      count.textContent = '0 proyectos';
+      return;
+    }
+
+    count.textContent = projects.length + (projects.length === 1 ? ' proyecto' : ' proyectos');
+
+    grid.innerHTML = projects.map(p => {
+      const stack = (p.stack || []).map(s => `<span>${escapeHtml(s)}</span>`).join('');
+      const statusLabel = p.status === 'live' ? 'En producción' : (p.status === 'wip' ? 'En desarrollo' : 'Archivado');
+      return `
+        <div class="project-card">
+          <div class="project-top">
+            <span class="project-status">${statusLabel}</span>
+            <span class="project-year">${escapeHtml(p.year || '')}</span>
+          </div>
+          <div class="project-name">${escapeHtml(p.name || 'Sin nombre')}</div>
+          <div class="project-tagline">${escapeHtml(p.tagline || '')}</div>
+          <p class="project-desc">${escapeHtml(p.description || '')}</p>
+          <div class="project-stack">${stack}</div>
+          <a class="project-link" href="${escapeHtml(p.url || '#')}" target="_blank" rel="noopener">
+            Ver proyecto
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17L17 7M7 7h10v10"/>
+            </svg>
+          </a>
+        </div>
+      `;
+    }).join('');
+  }
+
+  fetch('projects.json')
+    .then(res => {
+      if (!res.ok) throw new Error('No se pudo cargar projects.json');
+      return res.json();
+    })
+    .then(renderProjects)
+    .catch(() => {
+      document.getElementById('proyectos-grid').innerHTML =
+        '<div class="projects-error">No se pudieron cargar los proyectos. Revisa que <code>projects.json</code> esté junto a este archivo.</div>';
+      document.getElementById('proyectos-count').textContent = 'error';
+    });
+</script>
+
+</body>
+</html>

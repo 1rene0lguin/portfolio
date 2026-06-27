@@ -1,0 +1,13 @@
+{
+  "projects": [
+    {
+      "name": "SAT Reconciler",
+      "tagline": "Reconciliación fiscal automatizada para XML SAT",
+      "description": "Herramienta en Golang que ingiere comprobantes fiscales XML y los reconcilia contra registros internos, eliminando el cuadre manual y detectando discrepancias en minutos en lugar de días.",
+      "stack": ["Go", "REST API"],
+      "url": "https://sat-reconciler-production.up.railway.app/",
+      "status": "live",
+      "year": "2026"
+    }
+  ]
+}
